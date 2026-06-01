@@ -1,0 +1,135 @@
+            <div class="dashboard-header">
+                <h2>Admin Dashboard</h2>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="app.processSubscriptions()">Process Weekly
+                        Subscriptions</button>
+                    <button class="btn-secondary" onclick="app.generateReport()">Export System Report</button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card glass">
+                    <h3>Total Users</h3>
+                    <p id="owner-users-count" class="stat-value text-info">0</p>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Active Admins</h3>
+                    <p id="owner-admins-count" class="stat-value text-warning">0</p>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Branch Deliveries</h3>
+                    <p id="owner-deliveries-count" class="stat-value text-success">0</p>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Pending</h3>
+                    <p id="owner-pending-count" class="stat-value text-warning">0</p>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Scheduled Today</h3>
+                    <p id="owner-scheduled-count" class="stat-value text-info">0</p>
+                </div>
+            </div>
+
+            <!-- Branch Management -->
+            <div class="section-container glass mt-4">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="margin: 0;">Branch Management</h3>
+                    <button class="btn-primary btn-small" onclick="app.showBranchModal()">+ Add Branch</button>
+                </div>
+                <p style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem;">
+                    New branches are instantly visible to all customers for booking and subscriptions.
+                </p>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Branch Name</th>
+                                <th>Contact</th>
+                                <th>Address</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody id="owner-branches-list">
+                            <!-- Injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- User Management -->
+            <div class="section-container glass mt-4">
+                <h3>User & Admin Account Management</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Contact</th>
+                                <th>Role</th>
+                                <th>Change Role</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="owner-users-list">
+                            <!-- Injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-container glass mt-4">
+                <h3>Branch Logistics Map</h3>
+                <p id="owner-map-summary" style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem;">Loading all branches...</p>
+                <div id="owner-map" style="height: 400px; width: 100%; border-radius: 8px; z-index: 1;"></div>
+            </div>
+
+
+
+            <!-- Promotions Management -->
+            <div class="section-container glass mt-4">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="margin: 0;">Promotions &amp; Promo Codes</h3>
+                    <button class="btn-primary btn-small" onclick="app.showPromotionModal()">+ Create Promo</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Discount</th>
+                                <th>Expiry</th>
+                                <th>Usage Limit</th>
+                                <th>Times Used</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="owner-promo-list">
+                            <!-- Injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Inventory Overview (read-only for system admin) -->
+            <div class="section-container glass mt-4">
+                <h3 style="margin-bottom:0.5rem;">📦 Branch Inventory Overview</h3>
+                <p style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem;">Read-only view of all branch stock levels. Managed directly by each branch owner.</p>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Branch</th>
+                                <th>Container Type</th>
+                                <th>Stock Level</th>
+                                <th>Min Alert</th>
+                                <th>Status</th>
+                                <th>Last Restocked</th>
+                            </tr>
+                        </thead>
+                        <tbody id="owner-inventory-list">
+                            <!-- Injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>

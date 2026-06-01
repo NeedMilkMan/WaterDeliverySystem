@@ -1,0 +1,111 @@
+            <div class="dashboard-header">
+                <h2>My Dashboard</h2>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="app.showSubscriptionModal()">+ New Subscription</button>
+                    <button class="btn-primary" onclick="app.showBookingModal()">+ New Reservation</button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card glass">
+                    <h3>Active Deliveries</h3>
+                    <p id="cust-active-count" class="stat-value">0</p>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Total Orders</h3>
+                    <p id="cust-total-count" class="stat-value">0</p>
+                </div>
+                <div class="stat-card glass">
+                    <h3>💧 Stay Hydrated</h3>
+                    <p class="stat-value text-info" style="font-size:1rem; font-weight:500;">8 glasses/day</p>
+                </div>
+                <div class="stat-card glass">
+                    <h3>🚚 Free Delivery</h3>
+                    <p class="stat-value text-success" style="font-size:1rem; font-weight:500;">On orders 5+</p>
+                </div>
+            </div>
+
+            <div class="section-container glass mt-4" style="background: linear-gradient(135deg, rgba(14,165,233,0.08) 0%, rgba(6,182,212,0.08) 100%); border: 1px solid rgba(14,165,233,0.2);">
+                <h3 style="color: var(--primary);">💧 Hydration Tips</h3>
+                <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1.2rem;">Pure water keeps you at your best. Here are some healthy hydration reminders.</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div style="background: rgba(255,255,255,0.05); border-radius: 10px; padding: 1rem; border: 1px solid rgba(255,255,255,0.08);">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.4rem;">☀️</div>
+                        <strong>Morning Boost</strong>
+                        <p style="font-size:0.82rem; color:var(--text-light); margin-top:0.3rem;">Drink 1–2 glasses right after waking up to kickstart your metabolism.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.05); border-radius: 10px; padding: 1rem; border: 1px solid rgba(255,255,255,0.08);">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.4rem;">🥤</div>
+                        <strong>Daily Goal</strong>
+                        <p style="font-size:0.82rem; color:var(--text-light); margin-top:0.3rem;">Adults need around 2–3 liters of water per day for optimal health.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.05); border-radius: 10px; padding: 1rem; border: 1px solid rgba(255,255,255,0.08);">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.4rem;">🌡️</div>
+                        <strong>Stay Cool</strong>
+                        <p style="font-size:0.82rem; color:var(--text-light); margin-top:0.3rem;">On hot days or during exercise, increase your intake by 0.5–1L extra.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.05); border-radius: 10px; padding: 1rem; border: 1px solid rgba(255,255,255,0.08);">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.4rem;">💧</div>
+                        <strong>AquaFlow Quality</strong>
+                        <p style="font-size:0.82rem; color:var(--text-light); margin-top:0.3rem;">Our purified water meets DOH standards — safe, clean, and always fresh.</p>
+                    </div>
+                </div>
+            </div>  
+
+            <div class="section-container glass mt-4">
+                <h3>Available Branches</h3>
+                <p id="customer-branches-summary" style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem;">
+                    Loading branches...
+                </p>
+                <div id="customer-branches-list" class="branches-grid"></div>
+            </div>
+
+            <div class="section-container glass mt-4">
+                <h3>Nearest Branch & Logistics Map</h3>
+                <div id="customer-map" style="height: 300px; width: 100%; border-radius: 8px; z-index: 1;"></div>
+                <p id="nearest-branch-info" style="margin-top: 1rem; font-weight: 500;"></p>
+            </div>
+
+            <div class="section-container glass mt-4">
+                <h3>Recent Reservations</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Ref #</th>
+                                <th>Date</th>
+                                <th>Time Slot</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Branch</th>
+                                <th>Driver</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customer-reservations">
+                            <!-- Injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-container glass mt-4">
+                <h3>My Subscriptions</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Delivery Day</th>
+                                <th>Time Slot</th>
+                                <th>Items</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customer-subscriptions">
+                            <!-- Injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>

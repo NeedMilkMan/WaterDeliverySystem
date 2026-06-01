@@ -1,0 +1,119 @@
+            <div class="dashboard-header">
+                <h2>Owner Dashboard</h2>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="app.processSubscriptions()">Process Weekly
+                        Subscriptions</button>
+                    <button class="btn-secondary" onclick="app.generateReport()">Export Report</button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card glass">
+                    <h3>Pending Confirmation</h3>
+                    <p id="admin-pending-count" class="stat-value text-warning">0</p>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Scheduled Today</h3>
+                    <p id="admin-scheduled-count" class="stat-value text-info">0</p>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Delivered Today</h3>
+                    <p id="admin-delivered-count" class="stat-value text-success">0</p>
+                </div>
+                <div class="stat-card glass">
+                    <h3>📦 Stock Items</h3>
+                    <p id="admin-stock-count" class="stat-value text-info">0</p>
+                </div>
+            </div>
+
+            <div class="section-container glass mt-4">
+                <h3>Branch Logistics Map</h3>
+                <p style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem;">Customers with active orders for your branch only.</p>
+                <div id="admin-map" style="height: 400px; width: 100%; border-radius: 8px; z-index: 1;"></div>
+            </div>
+
+            <div class="section-container glass mt-4">
+                <h3 id="admin-delivery-title">Delivery Management</h3>
+                <p id="admin-delivery-subtitle" style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem;"></p>
+                <div class="filters">
+                    <select id="admin-status-filter" onchange="app.renderAdminReservations()">
+                        <option value="All">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Scheduled">Scheduled</option>
+                        <option value="Out for Delivery">Out for Delivery</option>
+                        <option value="Delivered">Delivered</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Ref #</th>
+                                <th>Customer</th>
+                                <th>Date / Time</th>
+                                <th>Address</th>
+                                <th>Driver</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-reservations">
+                            <!-- Injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-container glass mt-4">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="margin: 0;">Driver Management & Performance</h3>
+                    <button class="btn-primary btn-small" onclick="app.showDriverModal()">+ Add Driver</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Driver Name</th>
+                                <th>Rating</th>
+                                <th>Reviews</th>
+                                <th>Status</th>
+                                <th>Toggle Availability</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-driver-list">
+                            <!-- Injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Inventory Management (Owner) -->
+            <div class="section-container glass mt-4">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="margin: 0;">📦 Inventory Management</h3>
+                    <button class="btn-primary btn-small" onclick="app.showInventoryModal()">+ Add / Restock</button>
+                </div>
+                <p style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.9rem;">
+                    Track your branch container stock levels. Stock auto-decrements on each new order. Low-stock alerts are sent when stock hits the minimum threshold. Changes are instantly visible to customers.
+                </p>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Container Type</th>
+                                <th>Stock Level</th>
+                                <th>Min Alert At</th>
+                                <th>Status</th>
+                                <th>Last Restocked</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-inventory-list">
+                            <!-- Injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>

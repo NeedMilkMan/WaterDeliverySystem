@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaFlow | Premium Water Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+    <div id="toast-container"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="nav-content">
+            <div class="logo" style="cursor: pointer;" onclick="app.showLandingView()">
+                <span class="logo-icon">💧</span> AquaFlow
+            </div>
+            <div class="nav-links" id="navLinks">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </nav>
+
+    <main id="app-container">
+        <!-- Views loaded dynamically -->
+        <section id="view-landing" class="view active"></section>
+        <section id="view-auth" class="view"></section>
+        <section id="view-customer" class="view"></section>
+        <section id="view-admin" class="view"></section>
+        <section id="view-owner" class="view"></section>
+    </main>
+
+    <!-- Modals container loaded dynamically -->
+    <div id="modals-container"></div>
+
+    <script src="db.js?v=7"></script>
+    <script src="app.js?v=7"></script>
+    <script src="js/ui.js?v=7"></script>
+    <script src="js/auth.js?v=7"></script>
+    <script src="js/maps.js?v=7"></script>
+    <script src="js/customer.js?v=7"></script>
+    <script src="js/admin.js?v=7"></script>
+    <script src="js/owner.js?v=7"></script>
+</body>
+
+</html>
